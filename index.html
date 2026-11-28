@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de manutenção industrial</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="topo">
+<header class="top" id="site-header">
+  <a class="skip-link" id="skip-link" href="#auth-title">Pular para o conteúdo</a>
+  <div class="wrap">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Manutenção industrial</span>
+    <div class="account">
+      <span class="badge environment">Dados simulados</span>
+      <small id="current-user" hidden></small>
+      <button id="cart-button" type="button" hidden aria-label="Abrir materiais; 0 produtos no carrinho">Carrinho <span id="cart-count">0</span></button>
+      <button id="logout" type="button" hidden>Sair</button>
+    </div>
+  </div>
+</header>
+<main class="wrap auth" id="auth-page">
+  <div class="auth-heading">
+    <img class="auth-image" alt="" src="assets/auth-background.webp">
+    <h1>Monitoramento industrial</h1>
+    <p>Acompanhe máquinas, avalie alertas e registre inspeções em um só painel.</p>
+  </div>
+  <section class="box auth-box" aria-labelledby="auth-title">
+    <h2 id="auth-title" tabindex="-1">Entrar no sistema</h2>
+    <p id="auth-startup" class="form-message" role="status">Para usar o protótipo, baixe o arquivo HTML e abra-o no Chrome ou Edge com o JavaScript ativado.</p>
+    <form class="form" id="login-form" hidden>
+      <label>E-mail <input name="email" type="email" autocomplete="username" maxlength="120" required></label>
+      <label>Senha <input name="password" type="password" autocomplete="current-password" maxlength="64" required></label>
+      <button type="submit" class="primary">Entrar</button>
+      <button type="button" id="demo-login">Entrar como demonstração</button>
+      <button class="text-button" type="button" id="show-register">Criar conta local</button>
+      <div class="demo-credentials">
+        <small><strong>Conta de teste</strong></small>
+        <small>E-mail <code>demo@manutencao.example</code></small>
+        <small>Senha <code>demo1234</code></small>
+      </div>
+    </form>
+    <form class="form" id="register-form" hidden>
+      <label>Nome <input name="name" autocomplete="name" maxlength="60" required></label>
+      <label>E-mail fictício <input name="email" type="email" autocomplete="username" maxlength="120" required></label>
+      <label>Senha fictícia <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></label>
+      <small>Use pelo menos 8 caracteres.</small>
+      <button type="submit" class="primary">Criar conta</button>
+      <button class="text-button" type="button" id="show-login">Voltar para o login</button>
+    </form>
+    <p class="form-message" id="auth-message" role="status"></p>
+    <p class="auth-tip">Use dados fictícios. As contas e os registros ficam neste navegador.</p>
+  </section>
+</main>
+<main class="wrap" id="workspace-page" hidden>
+  <nav class="nav" id="nav" aria-label="Navegação do sistema">
+    <button type="button" data-page="dashboard" aria-current="page">Monitoramento</button>
+    <button type="button" data-page="inventory">Equipamentos</button>
+    <button type="button" data-page="maintenance">Ordens de serviço</button>
+    <button type="button" data-page="materials">Materiais</button>
+  </nav>
+  <div class="intro">
+    <div><h1 id="page-title" tabindex="-1">Painel de monitoramento</h1><p id="page-description" class="muted">Acompanhe a condição das máquinas e priorize as inspeções.</p></div>
+  </div>
+  <div id="dashboard-page">
+  <section class="simulation" aria-labelledby="sim-title">
+  <div class="sim-header">
+    <h2 id="sim-title">Simulação de leituras</h2>
+    <small class="status-line" id="run-status" data-running="false">Atualização manual</small>
+  </div>
+  <div class="controls">
+    <label for="scenario">Cenário</label>
+    <select id="scenario">
+      <option value="vibration">Vibração no Motor 01</option>
+      <option value="temperature">Aquecimento no Compressor 02</option>
+      <option value="pump-vibration">Vibração na Bomba 03</option>
+      <option value="normal">Operação normal</option>
+    </select>
+    <button id="start" class="primary" type="button">Aplicar cenário</button>
+    <button id="advance" type="button">Avançar leitura</button>
+    <button id="auto" type="button" aria-pressed="false">Iniciar atualização automática</button>
+  </div>
+  </section>
+  <section class="summary" aria-label="Resumo da planta" id="summary"></section>
+  <div class="layout">
+    <section class="assets-panel" aria-labelledby="assets-title">
+      <div class="section-head"><h2 id="assets-title">Equipamentos</h2><small id="updated"></small></div>
+      <ul class="asset-list" id="assets" aria-label="Lista de equipamentos monitorados"></ul>
+    </section>
+    <section class="detail" aria-labelledby="detail-title">
+      <div id="detail"></div>
+      <div class="chart-head">
+        <h3>Histórico de leituras</h3>
+        <select id="metric" aria-label="Variável do histórico">
+          <option value="vibration">Vibração</option>
+          <option value="temperature">Temperatura</option>
+        </select>
+      </div>
+      <canvas id="chart" role="img" aria-label="Histórico da variável selecionada"></canvas>
+      <small id="chart-caption"></small>
+    </section>
+  </div>
+  <section class="events" aria-labelledby="events-title">
+    <div class="section-head"><h2 id="events-title">Registro de alertas</h2><small>Últimos 30 eventos</small></div>
+    <div id="events"></div>
+  </section>
+  <p class="legend"><small>Os limites são ilustrativos. O painel demonstra a classificação por regras e o registro local de alertas.</small></p>
+  </div>
+  <div id="inventory-page" class="work-layout" hidden>
+    <section class="box" aria-labelledby="asset-form-title">
+      <h2 id="asset-form-title">Cadastrar equipamento</h2>
+      <form id="asset-form" class="form">
+        <label>Nome do equipamento <input name="name" required maxlength="60" placeholder="Ex.: Ventilador 04"></label>
+        <label>Setor <input name="area" required maxlength="80" placeholder="Ex.: Linha de produção"></label>
+        <button class="primary" type="submit">Salvar equipamento</button>
+        <p id="asset-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+    <section class="box" aria-labelledby="inventory-title">
+      <h2 id="inventory-title">Equipamentos cadastrados</h2>
+      <div id="inventory-list"></div>
+    </section>
+  </div>
+  <div id="maintenance-page" class="work-layout" hidden>
+    <section class="box" aria-labelledby="order-form-title">
+      <h2 id="order-form-title">Abrir ordem de serviço</h2>
+      <form id="order-form" class="form">
+        <label>Equipamento <select name="asset" id="order-asset" required></select></label>
+        <p id="order-alert" class="linked-alert" hidden></p>
+        <label>O que deve ser inspecionado? <textarea name="description" required maxlength="500"></textarea></label>
+        <div class="actions">
+          <button class="primary" type="submit">Registrar ordem</button>
+          <button type="button" id="cancel-alert-order" hidden>Remover vínculo</button>
+        </div>
+        <p id="order-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+    <section class="box" aria-labelledby="order-list-title">
+      <div class="section-head">
+        <h2 id="order-list-title">Histórico de manutenção</h2>
+        <select id="order-filter" aria-label="Filtrar ordens de serviço por situação">
+          <option value="all">Todas as situações</option>
+          <option value="0">Abertas</option>
+          <option value="1">Em andamento</option>
+          <option value="2">Concluídas</option>
+        </select>
+      </div>
+      <p id="order-list-message" class="form-message" role="status"></p>
+      <div id="order-list"></div>
+    </section>
+  </div>
+
+  <div id="materials-page" hidden>
+    <div class="materials-layout">
+      <section class="box" aria-labelledby="gallery-title">
+        <div class="section-head">
+          <div><h2 id="gallery-title">Galeria de materiais</h2><small>Itens de apoio à manutenção industrial</small></div>
+          <label class="controls" for="product-filter"><span class="muted">Categoria</span>
+            <select id="product-filter" class="product-filter">
+              <option value="all">Todas</option>
+              <option value="EPI">EPIs</option>
+              <option value="Ferramentas">Ferramentas</option>
+              <option value="Peças">Peças</option>
+            </select>
+          </label>
+        </div>
+        <ul class="product-gallery" id="product-gallery" aria-label="Galeria dinâmica de materiais" aria-live="polite"></ul>
+      </section>
+      <aside class="box cart-panel" id="cart-panel" aria-labelledby="cart-title">
+        <div class="cart-heading"><h2 id="cart-title" tabindex="-1">Meu carrinho</h2><span class="cart-total" id="cart-count-inline" aria-label="Quantidade de produtos">0</span></div>
+        <p class="cart-empty" id="cart-empty">Nenhum produto adicionado ainda.</p>
+        <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+        <div class="cart-footer">
+          <small id="cart-summary">0 produtos no carrinho.</small>
+          <button type="button" id="clear-cart">Limpar carrinho</button>
+          <p class="form-message" id="cart-message" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+      <section class="box carousel-panel" aria-labelledby="carousel-title">
+        <div class="section-head">
+          <div><h2 id="carousel-title">Destaques do catálogo</h2><small>Use as setas para navegar pelos itens</small></div>
+          <div class="carousel-controls">
+            <button type="button" id="carousel-prev" aria-label="Produto anterior">←</button>
+            <small id="carousel-status" aria-live="polite">1 de 4</small>
+            <button type="button" id="carousel-next" aria-label="Próximo produto">→</button>
+          </div>
+        </div>
+        <div id="product-carousel" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <span>Painel demonstrativo de manutenção industrial · Dados locais e simulados</span>
+    <nav aria-label="Links complementares">
+      <a href="#topo">Voltar ao topo</a>
+      <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">Hospedagem com GitHub Pages</a>
+    </nav>
+  </footer>
+</main>
+<script src="js/app.js" defer></script>
+</body>
+</html>
