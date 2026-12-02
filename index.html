@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel de manutenção industrial</title>
+<title>SensorCore</title>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body id="topo">
 <header class="top" id="site-header">
   <a class="skip-link" id="skip-link" href="#auth-title">Pular para o conteúdo</a>
   <div class="wrap">
-    <span class="brand"><span class="brand-mark" aria-hidden="true"></span>SensorCore</span>
+    <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Manutenção industrial</span>
     <div class="account">
       <span class="badge environment">Dados simulados</span>
       <small id="current-user" hidden></small>
+      <button id="cart-button" type="button" hidden aria-label="Abrir materiais; 0 produtos no carrinho">Carrinho <span id="cart-count">0</span></button>
       <button id="logout" type="button" hidden>Sair</button>
     </div>
   </div>
@@ -21,7 +22,7 @@
 <main class="wrap auth" id="auth-page">
   <div class="auth-heading">
     <img class="auth-image" alt="" src="assets/auth-background.webp">
-    <h1>SensorCore</h1>
+    <h1>Monitoramento industrial</h1>
     <p>Acompanhe máquinas, avalie alertas e registre inspeções em um só painel.</p>
   </div>
   <section class="box auth-box" aria-labelledby="auth-title">
@@ -56,9 +57,10 @@
     <button type="button" data-page="dashboard" aria-current="page">Monitoramento</button>
     <button type="button" data-page="inventory">Equipamentos</button>
     <button type="button" data-page="maintenance">Ordens de serviço</button>
+    <button type="button" data-page="materials">Materiais</button>
   </nav>
   <div class="intro">
-    <div><h1 id="page-title" tabindex="-1">Painel de monitoramento</h1><p id="page-description" class="muted">Acompanhe a condição das máquinas e priorize as inspeções.</p></div>
+    <div><h1 id="page-title" tabindex="-1">SensorCore</h1><p id="page-description" class="muted">Acompanhe a condição das máquinas e priorize as inspeções.</p></div>
   </div>
   <div id="dashboard-page">
   <section class="simulation" aria-labelledby="sim-title">
@@ -147,19 +149,7 @@
       <div id="order-list"></div>
     </section>
   </div>
-    <ul class="product-gallery" id="product-gallery" aria-label="Galeria dinâmica de materiais" aria-live="polite"></ul>
-      </section>
-      <aside class="box cart-panel" id="cart-panel" aria-labelledby="cart-title">
-        <div class="cart-heading"><h2 id="cart-title" tabindex="-1">Meu carrinho</h2><span class="cart-total" id="cart-count-inline" aria-label="Quantidade de produtos">0</span></div>
-        <p class="cart-empty" id="cart-empty">Nenhum produto adicionado ainda.</p>
-        <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
-        <div class="cart-footer">
-          <small id="cart-summary">0 produtos no carrinho.</small>
-          <button type="button" id="clear-cart">Limpar carrinho</button>
-          <p class="form-message" id="cart-message" role="status" aria-live="polite"></p>
-        </div>
-      </aside>
-      <section class="box carousel-panel" aria-labelledby="carousel-title">
+
   <div id="materials-page" hidden>
     <div class="materials-layout">
       <section class="box" aria-labelledby="gallery-title">
@@ -174,6 +164,19 @@
             </select>
           </label>
         </div>
+        <ul class="product-gallery" id="product-gallery" aria-label="Galeria dinâmica de materiais" aria-live="polite"></ul>
+      </section>
+      <aside class="box cart-panel" id="cart-panel" aria-labelledby="cart-title">
+        <div class="cart-heading"><h2 id="cart-title" tabindex="-1">Meu carrinho</h2><span class="cart-total" id="cart-count-inline" aria-label="Quantidade de produtos">0</span></div>
+        <p class="cart-empty" id="cart-empty">Nenhum produto adicionado ainda.</p>
+        <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+        <div class="cart-footer">
+          <small id="cart-summary">0 produtos no carrinho.</small>
+          <button type="button" id="clear-cart">Limpar carrinho</button>
+          <p class="form-message" id="cart-message" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+      <section class="box carousel-panel" aria-labelledby="carousel-title">
         <div class="section-head">
           <div><h2 id="carousel-title">Destaques do catálogo</h2><small>Use as setas para navegar pelos itens</small></div>
           <div class="carousel-controls">
