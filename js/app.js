@@ -34,17 +34,7 @@ const pages = {
   dashboard: ["Painel de monitoramento", "Acompanhe a condição das máquinas e priorize as inspeções."],
   inventory: ["Equipamentos", "Cadastre máquinas para incluí-las no monitoramento simulado."],
   maintenance: ["Ordens de serviço", "Registre inspeções e acompanhe a situação de cada ordem."],
-  materials: ["Materiais", "Consulte os materiais de apoio e organize os itens no carrinho."]
 };
-const products = [
-  { id: "gloves", name: "Luvas de proteção", category: "EPI", description: "Proteção das mãos para atividades de inspeção e manutenção.", image: "assets/luvas.svg" },
-  { id: "goggles", name: "Óculos de segurança", category: "EPI", description: "Proteção visual para rotinas de manutenção industrial.", image: "assets/oculos.svg" },
-  { id: "wrench", name: "Chave combinada", category: "Ferramentas", description: "Ferramenta manual para ajustes e aperto de componentes.", image: "assets/chave.svg" },
-  { id: "bearing", name: "Rolamento industrial", category: "Peças", description: "Componente ilustrativo para reposição e manutenção de máquinas.", image: "assets/rolamento.svg" },
-  { id: "helmet", name: "Capacete de segurança", category: "EPI", description: "Equipamento de proteção individual para áreas operacionais.", image: "assets/capacete.svg" },
-  { id: "motor", name: "Motor elétrico", category: "Peças", description: "Equipamento de referência para atividades de manutenção.", image: "assets/motor.svg" }
-];
-const featuredProducts = products.slice(0, 4);
 const sampleInterval = 3000;
 const chartSize = 16;
 const eventLimit = 30;
@@ -76,7 +66,7 @@ function initialState() {
   ]));
   return {
     history, events: [], nextEvent: 1, counter: 9, mode: "normal", step: -1, asset: "motor", metric: "vibration",
-    customAssets: [], nextAsset: 1, orders: [], nextOrder: 1, accounts: [], cart: {}
+    customAssets: [], nextAsset: 1, orders: [], nextOrder: 1, accounts: []
   };
 }
 
@@ -88,7 +78,6 @@ function restore() {
         && Object.keys(metrics).includes(saved.metric)) {
       const restored = { ...initialState(), ...saved };
       if (!Array.isArray(restored.accounts)) restored.accounts = [];
-      if (!restored.cart || typeof restored.cart !== "object" || Array.isArray(restored.cart)) restored.cart = {};
       const assets = [...defaultEquipment, ...restored.customAssets];
       if (assets.some(asset => asset.id === restored.asset) && assets.every(asset => restored.history[asset.id]?.length)) {
         return restored;
@@ -106,7 +95,6 @@ let timer = null;
 let currentUser = null;
 let currentPage = "dashboard";
 let linkedAlert = null;
-let carouselIndex = 0;
 
 function save() {
   try {
@@ -333,9 +321,7 @@ function startSession(account, focus = true) {
   el("current-user").hidden = false;
   el("current-user").textContent = account.name;
   el("logout").hidden = false;
-  el("cart-button").hidden = false;
   el("skip-link").href = "#page-title";
-  updateCartCount();
   showPage("dashboard", focus);
 }
 
@@ -346,7 +332,6 @@ function endSession() {
   el("workspace-page").hidden = true;
   el("current-user").hidden = true;
   el("logout").hidden = true;
-  el("cart-button").hidden = true;
   el("skip-link").href = "#auth-title";
   el("auth-page").hidden = false;
   el("login-form").reset();
@@ -452,91 +437,9 @@ function showPage(page, focus = true) {
   if (page === "dashboard") render();
   if (page === "inventory") renderInventory();
   if (page === "maintenance") renderOrders();
-  if (page === "materials") renderMaterials();
   if (focus) el("page-title").focus();
 }
 
-
-function cartQuantity() {
-  return Object.values(state.cart || {}).reduce((total, quantity) => total + Number(quantity || 0), 0);
-}
-
-function updateCartCount() {
-  const total = cartQuantity();
-  el("cart-count").textContent = total;
-  el("cart-count-inline").textContent = total;
-  el("cart-button").setAttribute("aria-label", `Abrir materiais; ${total} ${total === 1 ? "produto" : "produtos"} no carrinho`);
-  el("cart-summary").textContent = `${total} ${total === 1 ? "produto" : "produtos"} no carrinho.`;
-}
-
-function renderProductGallery() {
-  const filter = el("product-filter").value;
-  const visible = products.filter(product => filter === "all" || product.category === filter);
-  el("product-gallery").innerHTML = visible.map(product => `
-    <li class="product-card">
-      <img src="${product.image}" alt="Ilustração de ${html(product.name)}" loading="lazy">
-      <div class="product-info">
-        <span class="product-category">${html(product.category)}</span>
-        <h3>${html(product.name)}</h3>
-        <p>${html(product.description)}</p>
-        <button type="button" class="primary" data-add-product="${product.id}">Adicionar ao carrinho</button>
-      </div>
-    </li>`).join("") || '<li class="empty">Nenhum material nesta categoria.</li>';
-}
-
-function renderCarousel() {
-  const product = featuredProducts[carouselIndex];
-  el("carousel-status").textContent = `${carouselIndex + 1} de ${featuredProducts.length}`;
-  el("product-carousel").innerHTML = `
-    <article class="carousel-card">
-      <img src="${product.image}" alt="Ilustração de ${html(product.name)}">
-      <div>
-        <span class="product-category">${html(product.category)} · Destaque ${carouselIndex + 1}</span>
-        <h3>${html(product.name)}</h3>
-        <p>${html(product.description)}</p>
-        <button type="button" class="primary" data-add-product="${product.id}">Adicionar ao carrinho</button>
-      </div>
-    </article>`;
-}
-
-function renderCart() {
-  const items = products.filter(product => Number(state.cart[product.id] || 0) > 0);
-  el("cart-empty").hidden = items.length > 0;
-  el("cart-items").innerHTML = items.map(product => `
-    <li class="cart-item">
-      <div><strong>${html(product.name)}</strong><small>${html(product.category)}</small></div>
-      <div class="cart-item-actions">
-        <button type="button" data-remove-product="${product.id}" aria-label="Remover uma unidade de ${html(product.name)}">−</button>
-        <span>${Number(state.cart[product.id])}</span>
-        <button type="button" data-add-product="${product.id}" aria-label="Adicionar uma unidade de ${html(product.name)}">+</button>
-      </div>
-    </li>`).join("");
-  el("clear-cart").disabled = items.length === 0;
-  updateCartCount();
-}
-
-function renderMaterials() {
-  renderProductGallery();
-  renderCarousel();
-  renderCart();
-}
-
-function addToCart(productId) {
-  if (!products.some(product => product.id === productId)) return;
-  state.cart[productId] = Number(state.cart[productId] || 0) + 1;
-  save();
-  renderCart();
-  el("cart-message").textContent = `${products.find(product => product.id === productId).name} adicionado ao carrinho.`;
-}
-
-function removeFromCart(productId) {
-  if (!state.cart[productId]) return;
-  state.cart[productId]--;
-  if (state.cart[productId] <= 0) delete state.cart[productId];
-  save();
-  renderCart();
-  el("cart-message").textContent = "Quantidade atualizada.";
-}
 
 function renderInventory() {
   el("inventory-list").innerHTML = equipment.map(asset => `<article class="record">
@@ -678,40 +581,6 @@ function stopAuto() {
 }
 
 
-el("cart-button").addEventListener("click", () => {
-  showPage("materials");
-  el("cart-panel").scrollIntoView({ behavior: "smooth", block: "center" });
-  el("cart-title").focus({ preventScroll: true });
-});
-el("product-filter").addEventListener("change", renderProductGallery);
-el("product-gallery").addEventListener("click", event => {
-  const button = event.target.closest("[data-add-product]");
-  if (button) addToCart(button.dataset.addProduct);
-});
-el("product-carousel").addEventListener("click", event => {
-  const button = event.target.closest("[data-add-product]");
-  if (button) addToCart(button.dataset.addProduct);
-});
-el("cart-items").addEventListener("click", event => {
-  const button = event.target.closest("[data-remove-product], [data-add-product]");
-  if (!button) return;
-  if (button.dataset.removeProduct) removeFromCart(button.dataset.removeProduct);
-  else addToCart(button.dataset.addProduct);
-});
-el("clear-cart").addEventListener("click", () => {
-  state.cart = {};
-  save();
-  renderCart();
-  el("cart-message").textContent = "Carrinho limpo.";
-});
-el("carousel-prev").addEventListener("click", () => {
-  carouselIndex = (carouselIndex - 1 + featuredProducts.length) % featuredProducts.length;
-  renderCarousel();
-});
-el("carousel-next").addEventListener("click", () => {
-  carouselIndex = (carouselIndex + 1) % featuredProducts.length;
-  renderCarousel();
-});
 function updateHeaderOnScroll() {
   el("site-header").classList.toggle("is-scrolled", window.scrollY > 8);
 }
