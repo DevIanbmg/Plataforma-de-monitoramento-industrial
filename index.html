@@ -149,7 +149,19 @@
       <div id="order-list"></div>
     </section>
   </div>
-
+    <ul class="product-gallery" id="product-gallery" aria-label="Galeria dinâmica de materiais" aria-live="polite"></ul>
+      </section>
+      <aside class="box cart-panel" id="cart-panel" aria-labelledby="cart-title">
+        <div class="cart-heading"><h2 id="cart-title" tabindex="-1">Meu carrinho</h2><span class="cart-total" id="cart-count-inline" aria-label="Quantidade de produtos">0</span></div>
+        <p class="cart-empty" id="cart-empty">Nenhum produto adicionado ainda.</p>
+        <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+        <div class="cart-footer">
+          <small id="cart-summary">0 produtos no carrinho.</small>
+          <button type="button" id="clear-cart">Limpar carrinho</button>
+          <p class="form-message" id="cart-message" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+      <section class="box carousel-panel" aria-labelledby="carousel-title">
   <div id="materials-page" hidden>
     <div class="materials-layout">
       <section class="box" aria-labelledby="gallery-title">
