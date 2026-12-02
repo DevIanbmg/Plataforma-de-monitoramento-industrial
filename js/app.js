@@ -33,7 +33,7 @@ const orderStages = [
 const pages = {
   dashboard: ["Painel de monitoramento", "Acompanhe a condição das máquinas e priorize as inspeções."],
   inventory: ["Equipamentos", "Cadastre máquinas para incluí-las no monitoramento simulado."],
-  maintenance: ["Ordens de serviço", "Registre inspeções e acompanhe a situação de cada ordem."],
+  maintenance: ["Ordens de serviço", "Registre inspeções e acompanhe a situação de cada ordem."]
 };
 const sampleInterval = 3000;
 const chartSize = 16;
@@ -78,6 +78,7 @@ function restore() {
         && Object.keys(metrics).includes(saved.metric)) {
       const restored = { ...initialState(), ...saved };
       if (!Array.isArray(restored.accounts)) restored.accounts = [];
+      delete restored.cart;
       const assets = [...defaultEquipment, ...restored.customAssets];
       if (assets.some(asset => asset.id === restored.asset) && assets.every(asset => restored.history[asset.id]?.length)) {
         return restored;
@@ -440,7 +441,6 @@ function showPage(page, focus = true) {
   if (focus) el("page-title").focus();
 }
 
-
 function renderInventory() {
   el("inventory-list").innerHTML = equipment.map(asset => `<article class="record">
     <h3>${html(asset.name)}</h3><small>${html(asset.area)}</small>
@@ -579,7 +579,6 @@ function stopAuto() {
   el("run-status").textContent = "Atualização manual";
   el("run-status").dataset.running = "false";
 }
-
 
 function updateHeaderOnScroll() {
   el("site-header").classList.toggle("is-scrolled", window.scrollY > 8);
