@@ -46,9 +46,12 @@ code { font-size: .84em; color: var(--text); }
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
 .top .wrap { min-height: 68px; }
-.brand { display: flex; gap: 10px; align-items: center; font-size: .93rem; font-weight: 720; letter-spacing: -.015em; }
 .brand-logo {
-  display: block; height: 58px; width: auto; object-fit: contain;
+  display: block;
+  height: 54px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
 }
 .account { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .account small { color: #d6e2f8; overflow-wrap: anywhere; }
