@@ -262,8 +262,8 @@ function drawChart() {
   ctx.font = '11px Inter, "Segoe UI", system-ui, sans-serif';
   if (values.length > 1) {
     const shade = ctx.createLinearGradient(0, plot.top, 0, plot.bottom);
-    shade.addColorStop(0, "#c4eece");
-    shade.addColorStop(1, "#f2faf6");
+    shade.addColorStop(0, "rgba(81, 121, 212, 0.24)");
+    shade.addColorStop(1, "rgba(81, 121, 212, 0.03)");
     ctx.fillStyle = shade;
     ctx.beginPath();
     ctx.moveTo(x(0), plot.bottom);
@@ -273,31 +273,31 @@ function drawChart() {
     ctx.fill();
   }
   ctx.lineWidth = 1;
-  for (const [value, color] of [[min, "#c6d7d9"], [metric.watch, "#ba8a43"], [metric.high, "#c67570"]]) {
+  for (const [value, color] of [[min, "#c5d1e8"], [metric.watch, "#ba8a43"], [metric.high, "#c67570"]]) {
     ctx.setLineDash(value === min ? [] : [5, 4]);
     ctx.strokeStyle = color;
     ctx.beginPath();
     ctx.moveTo(plot.left, y(value));
     ctx.lineTo(plot.right, y(value));
     ctx.stroke();
-    ctx.fillStyle = "#4f6770";
+    ctx.fillStyle = "#4f5f7d";
     ctx.textBaseline = "middle";
     ctx.fillText(value.toLocaleString("pt-BR"), 3, y(value));
   }
   ctx.setLineDash([]);
-  ctx.strokeStyle = "#087567";
+  ctx.strokeStyle = "#5179d4";
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(x(0), y(values[0]));
   values.slice(1).forEach((value, index) => ctx.lineTo(x(index + 1), y(value)));
   ctx.stroke();
   values.forEach((value, index) => {
-    ctx.fillStyle = ["#087567", "#a16b20", "#ac3938"][grade(value, metric)];
+    ctx.fillStyle = ["#176553", "#a16b20", "#ac3938"][grade(value, metric)];
     ctx.beginPath();
     ctx.arc(x(index), y(value), 3, 0, Math.PI * 2);
     ctx.fill();
   });
-  ctx.fillStyle = "#4f6770";
+  ctx.fillStyle = "#4f5f7d";
   ctx.textBaseline = "bottom";
   ctx.fillText(time.format(samples[0].timestamp), plot.left, height);
   ctx.textAlign = "right";
