@@ -48,7 +48,7 @@ code { font-size: .84em; color: var(--text); }
 .top .wrap { min-height: 68px; }
 .brand-logo {
   display: block;
-  height: 54px;
+  height: 200px;
   width: auto;
   max-width: none;
   object-fit: contain;
