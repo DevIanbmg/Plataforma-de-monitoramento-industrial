@@ -48,7 +48,7 @@ code { font-size: .84em; color: var(--text); }
 .top .wrap { min-height: 68px; }
 .brand { display: flex; gap: 10px; align-items: center; font-size: .93rem; font-weight: 720; letter-spacing: -.015em; }
 .brand-logo {
-  display: block; height: 38px; width: auto; object-fit: contain;
+  display: block; height: 58px; width: auto; object-fit: contain;
 }
 .account { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .account small { color: #d6e2f8; overflow-wrap: anywhere; }
