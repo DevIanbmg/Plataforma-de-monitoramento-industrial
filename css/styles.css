@@ -45,10 +45,10 @@ code { font-size: .84em; color: var(--text); }
 .top .wrap, .section-head, .intro, .detail-head, .chart-head, .sim-header {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
-.top .wrap { min-height: 86px; }
+.top .wrap { min-height: 76px; }
 .brand-logo {
   display: block;
-  height: 200px;
+  height: 54px;
   width: auto;
   max-width: none;
   object-fit: contain;
