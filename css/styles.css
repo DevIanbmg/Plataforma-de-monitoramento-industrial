@@ -45,13 +45,16 @@ code { font-size: .84em; color: var(--text); }
 .top .wrap, .section-head, .intro, .detail-head, .chart-head, .sim-header {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
-.top .wrap { min-height: 76px; }
+.top .wrap { height: 68px; flex-wrap: nowrap; overflow: visible; }
+.brand { display: flex; align-items: center; height: 100%; flex-shrink: 0; }
 .brand-logo {
   display: block;
-  height: 54px;
+  height: 46px;
   width: auto;
   max-width: none;
   object-fit: contain;
+  transform: scale(2.45);
+  transform-origin: left center;
 }
 .account { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .account small { color: #d6e2f8; overflow-wrap: anywhere; }
@@ -184,7 +187,8 @@ canvas { display: block; width: 100%; height: 158px; margin-top: 5px; }
 /* MOBILE: até 660px */
 @media (max-width: 660px) {
   main { padding-top: 18px; }
-  .top .wrap { min-height: 60px; padding-block: 9px; gap: 7px; }
+  .top .wrap { height: 60px; gap: 7px; }
+  .brand-logo { height: 40px; transform: scale(2.05); }
   .account { gap: 7px; }
   .auth, .layout, .work-layout { grid-template-columns: 1fr; }
   .auth-heading { min-height: 255px; }
